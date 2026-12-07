@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Launch theme: system splash screen (Android 12+ native, compat library below). -->
+    <style name="Theme.BrightFuture.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_indigo</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/app_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.BrightFuture</item>
+    </style>
+
+    <!-- Main theme. Light base so the WebView is never force-darkened by the system:
+         the web app has its own dark mode toggle. -->
+    <style name="Theme.BrightFuture" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_indigo</item>
+        <item name="colorPrimaryDark">@color/brand_indigo_dark</item>
+        <item name="colorSecondary">@color/brand_violet</item>
+        <item name="android:windowBackground">@color/page_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

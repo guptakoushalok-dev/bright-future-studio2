@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIGHT FUTURE AI LEARNING STUDIO – Smart Chapter Engine</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#090d16'
+            },
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <!-- Lucide Icons CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+
+    /* ---- Smoothness layer ---- */
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: none; } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    @keyframes slideIn  { from { opacity: 0; transform: translateY(-10px) scale(.99); } to { opacity: 1; transform: none; } }
+    @keyframes shimmer  { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+    .tab-panel:not(.hidden) { animation: fadeUp .28s ease both; }
+    [id^="content-"] > * { animation: fadeUp .35s ease both; }
+    #content-stories > *:nth-child(2) { animation-delay: .04s; }
+    #content-stories > *:nth-child(3) { animation-delay: .08s; }
+    #content-stories > *:nth-child(4) { animation-delay: .12s; }
+    #content-stories > *:nth-child(5) { animation-delay: .16s; }
+    #content-stories > *:nth-child(n+6) { animation-delay: .2s; }
+    [id^="story-body-"]:not(.hidden) { animation: fadeDown .22s ease both; }
+    #errorBanner:not(.hidden), #loadingBanner:not(.hidden) { animation: slideIn .28s ease both; }
+    button { transition: background-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease, opacity .18s ease; }
+    button:not(:disabled):active { transform: scale(.97); }
+    #loadingBanner { position: relative; overflow: hidden; }
+    #loadingBanner::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, #a5b4fc, transparent);
+      background-size: 400px 3px; animation: shimmer 1.2s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+    .dark .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-container { box-shadow: none !important; border: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-900 via-indigo-700 to-violet-600 flex items-center justify-center text-white shadow-lg">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-950 via-indigo-700 to-violet-600 dark:from-indigo-300 dark:to-violet-400 bg-clip-text text-transparent">
+              BRIGHT FUTURE AI LEARNING STUDIO
+            </h1>
+            <span class="hidden md:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+              Pro Studio
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Learn Smart, Understand Deeply, Score Better.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button id="modeStudentBtn" onclick="setAppMode('student')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-indigo-600 text-indigo-900 dark:text-white shadow-sm flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Student Mode
+          </button>
+          <button id="modeTeacherBtn" onclick="setAppMode('teacher')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="presentation" class="w-3.5 h-3.5"></i> Teacher Mode
+          </button>
+        </div>
+
+        <button onclick="toggleHistoryModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Saved Chapter History">
+          <i data-lucide="history" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Toggle Dark/Light Theme">
+          <i data-lucide="moon" id="darkIcon" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="resetWorkspace()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition border border-rose-200 dark:border-rose-800/50">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. GOOGLE GEMINI API CONFIGURATION CARD -->
+    <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500" id="apiStatusDot"></span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              Google Gemini API Configuration
+            </h2>
+            <span id="apiStatusText" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              Pre-Configured
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Need another key? Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-semibold underline hover:text-indigo-500">Google AI Studio</a>.
+            <span class="italic">Privacy Note: Keep this file private on your own computer; do not publish it online with an embedded key.</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:w-72">
+            <input type="password" id="apiKeyInput" value="" placeholder="Paste Gemini API Key..." class="w-full pl-3 pr-9 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Show/Hide Key">
+              <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="key" class="w-3.5 h-3.5"></i> Save Key
+          </button>
+          <button onclick="clearApiKey()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD OVERVIEW METRIC CARDS -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 no-print">
+      <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-xs font-semibold">Pages Uploaded</span>
+          <i data-lucide="file-text" class="w-4 h-4 text-indigo-500"></i>
+        </div>
+        <p id="statPages" class="text-xl font-extrabold text-slate-800 dark:text-white">0</p>
+      </div>
+      <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-xs font-semibold">Characters</span>
+          <i data-lucide="type" class="w-4 h-4 text-violet-500"></i>
+        </div>
+        <p id="statChars" class="text-xl font-extrabold text-slate-800 dark:text-white">0</p>
+      </div>
+      <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-xs font-semibold">Word Count</span>
+          <i data-lucide="align-left" class="w-4 h-4 text-sky-500"></i>
+        </div>
+        <p id="statWords" class="text-xl font-extrabold text-slate-800 dark:text-white">0</p>
+      </div>
+      <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-xs font-semibold">Modules Ready</span>
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <p id="statModules" class="text-xl font-extrabold text-slate-800 dark:text-white">0 / 7</p>
+      </div>
+      <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-indigo-900 to-violet-800 p-4 rounded-2xl text-white shadow-sm">
+        <div class="flex items-center justify-between text-indigo-200 mb-1">
+          <span class="text-xs font-semibold">Active Level</span>
+          <i data-lucide="award" class="w-4 h-4 text-amber-300"></i>
+        </div>
+        <p id="statLevel" class="text-base font-extrabold truncate">Class 9–10</p>
+      </div>
+    </section>
+
+    <!-- 3. CHAPTER UPLOAD & PERSONALIZED SETTINGS GRID -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
+      <!-- Left: Chapter Upload & Text Input (7 Cols) -->
+      <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold flex items-center gap-2 text-indigo-950 dark:text-white">
+              <i data-lucide="upload-cloud" class="w-5 h-5 text-indigo-600"></i>
+              1. Upload Chapter PDF / TXT or Paste Content
+            </h2>
+            <button onclick="clearChapterContent()" class="text-xs font-semibold text-rose-500 hover:underline">Clear Text</button>
+          </div>
+
+          <div class="mb-3">
+            <input type="text" id="chapterNameInput" placeholder="Enter Chapter Title (e.g., Ch 1: Chemical Reactions and Equations)" class="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
+
+          <div id="dropZone" class="border-2 border-dashed border-indigo-300 dark:border-indigo-700/70 rounded-2xl p-5 text-center bg-indigo-50/40 dark:bg-indigo-950/20 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition cursor-pointer">
+            <input type="file" id="fileInput" accept=".pdf,.txt" class="hidden" />
+            <div class="flex flex-col items-center justify-center space-y-1.5">
+              <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/60 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
+                <i data-lucide="file-up" class="w-5 h-5"></i>
+              </div>
+              <p class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                Drag & drop Chapter <span class="text-indigo-600 dark:text-indigo-400">.PDF</span> or <span class="text-indigo-600 dark:text-indigo-400">.TXT</span> here, or <span class="underline text-indigo-600">Browse</span>
+              </p>
+              <p id="extractionStatus" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Supports NCERT & textbook PDFs. Text is extracted cleanly in-browser.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+              <span>Chapter Text Preview / Direct Paste Area:</span>
+              <span id="scannedWarning" class="hidden text-amber-600 font-bold">⚠️ Low text detected (PDF might be scanned images)</span>
+            </div>
+            <textarea id="chapterTextArea" rows="5" placeholder="Extracted PDF text will appear here automatically—or you can directly paste your chapter text here..." class="w-full p-3 text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none resize-y"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Personalized Learning Settings & Quick Launch (5 Cols) -->
+      <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-3.5">
+          <h2 class="text-base font-bold flex items-center gap-2 text-indigo-950 dark:text-white">
+            <i data-lucide="sliders" class="w-5 h-5 text-violet-600"></i>
+            2. Personalized Learning Settings
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Class / Level</label>
+              <select id="classLevelSelect" onchange="updateLevelBadge()" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+                <option value="Class 6–8">Class 6–8 (Middle School)</option>
+                <option value="Class 9–10" selected>Class 9–10 (Board Prep)</option>
+                <option value="Class 11–12">Class 11–12 (Senior Secondary)</option>
+                <option value="College / Undergraduate">College / Undergraduate</option>
+                <option value="Competitive Exams (JEE/NEET/UPSC)">Competitive Exams</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Subject Type</label>
+              <select id="subjectSelect" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+                <option value="Science" selected>Science (Phy/Chem/Bio)</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Social Science">Social Science (Hist/Geo/Civics)</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="Commerce & Economics">Commerce & Economics</option>
+                <option value="English & Literature">English & Literature</option>
+                <option value="General Knowledge">General Knowledge / Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Notes & Explanation Language</label>
+              <select id="languageSelect" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+                <option value="Hinglish (Hindi + English mix)" selected>Hinglish (Easy Mix)</option>
+                <option value="Simple English">Simple English</option>
+                <option value="Easy Hindi">Easy Hindi (Devanagari)</option>
+                <option value="Hindi + English Bilingual">Hindi + English Bilingual</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Difficulty Depth</label>
+              <select id="difficultySelect" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+                <option value="Beginner (Zero to Hero)">Beginner (Basic Clarity)</option>
+                <option value="Exam-Oriented (Board Focus)" selected>Exam-Oriented (Scoring Focus)</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced & HOTS">Advanced & HOTS</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="modeBanner" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-800/60 text-xs text-indigo-900 dark:text-indigo-200">
+            <strong>Student Mode Active:</strong> Focuses on easy concept visualization, exam memory tricks, crisp answers, and self-testing.
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <button onclick="generateCorePackage()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-900 via-indigo-600 to-violet-600 hover:from-indigo-800 hover:to-violet-500 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            Generate Smart Notes + 10 Hinglish Stories
+          </button>
+          <p class="text-[11px] text-center text-slate-400">
+            Generates core Notes & 10 Stories first. Other tabs can be generated on-demand with 1 click!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADING / PROGRESS BAR BANNER -->
+    <div id="loadingBanner" class="hidden bg-indigo-950 text-white rounded-2xl p-4 shadow-lg border border-indigo-700 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-6 h-6 border-[3px] border-indigo-300 border-t-white rounded-full animate-spin"></div>
+          <div>
+            <p id="loadingTitle" class="text-sm font-bold">Analyzing Chapter with Bright Future AI...</p>
+            <p id="loadingSub" class="text-xs text-indigo-300">Crafting structured notes & concept-accurate Hinglish stories...</p>
+          </div>
+        </div>
+        <button onclick="cancelGeneration()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold self-start sm:self-auto">
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- ERROR ALERT BANNER -->
+    <div id="errorBanner" class="hidden bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 rounded-2xl p-4 flex items-start justify-between gap-3 no-print">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+        <div>
+          <h3 class="text-sm font-bold">Attention Required</h3>
+          <p id="errorMessage" class="text-xs mt-0.5"></p>
+        </div>
+      </div>
+      <button onclick="hideError()" class="text-rose-500 hover:text-rose-700">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- 4. INTERACTIVE LEARNING MODULES (7 TABS) -->
+    <section class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden print-container">
+      <div class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-3 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full lg:w-auto" id="tabButtonsContainer">
+          <button onclick="switchTab('notes')" data-tab="notes" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> 1. Smart Notes
+          </button>
+          <button onclick="switchTab('stories')" data-tab="stories" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="book-heart" class="w-3.5 h-3.5"></i> 2. 10 Hinglish Stories
+          </button>
+          <button onclick="switchTab('qa')" data-tab="qa" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> 3. Important Q&A
+          </button>
+          <button onclick="switchTab('mcq')" data-tab="mcq" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="check-square" class="w-3.5 h-3.5"></i> 4. 20 MCQ Quiz
+          </button>
+          <button onclick="switchTab('formulas')" data-tab="formulas" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="sigma" class="w-3.5 h-3.5"></i> 5. Formula & Terms
+          </button>
+          <button onclick="switchTab('reallife')" data-tab="reallife" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> 6. Real-Life Uses
+          </button>
+          <button onclick="switchTab('booster')" data-tab="booster" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i> 7. Exam Booster
+          </button>
+        </div>
+
+        <div class="relative w-full lg:w-56">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400"></i>
+          <input type="text" id="contentSearchInput" oninput="filterActiveTabContent()" placeholder="Search in output..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none" />
+        </div>
+      </div>
+
+      <!-- TAB PANELS CONTAINER -->
+      <div class="p-5 sm:p-6 min-h-[380px]">
+
+        <!-- AUDIO: LISTEN + DOWNLOAD -->
+        <div id="audioBar" class="no-print mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/30 p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-2 mr-auto">
+              <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center"><i data-lucide="headphones" class="w-4 h-4"></i></span>
+              <div>
+                <p class="text-sm font-extrabold text-indigo-950 dark:text-indigo-200">Listen to this tab</p>
+                <p id="audioTabLabel" class="text-[11px] text-slate-500 dark:text-slate-400">Reads whichever tab is open</p>
+              </div>
+            </div>
+            <button id="btnListen" onclick="startSpeaking()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="play" class="w-3.5 h-3.5"></i> Listen</button>
+            <button id="btnPause" onclick="togglePauseSpeaking()" disabled class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold disabled:opacity-40 flex items-center gap-1.5"><i data-lucide="pause" class="w-3.5 h-3.5"></i> <span id="pauseLabel">Pause</span></button>
+            <button id="btnStopSpeak" onclick="stopSpeaking()" disabled class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold disabled:opacity-40 flex items-center gap-1.5"><i data-lucide="square" class="w-3.5 h-3.5"></i> Stop</button>
+            <select id="speakRate" class="text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 outline-none" title="Reading speed">
+              <option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option><option value="1.5">1.5x</option>
+            </select>
+            <select id="speakVoice" class="text-xs max-w-[11rem] rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 outline-none" title="Device voice"></select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-indigo-200/70 dark:border-indigo-800/50">
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mr-auto">Downloadable audio (AI voice)</span>
+            <select id="ttsVoice" class="text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 outline-none" title="AI voice"></select>
+            <button id="btnMakeAudio" onclick="createDownloadableAudio()" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="audio-lines" class="w-3.5 h-3.5"></i> Create audio file</button>
+            <button id="btnCancelAudio" onclick="cancelAudioCreation()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Cancel</button>
+          </div>
+
+          <div id="audioProgressWrap" class="hidden h-1.5 rounded-full bg-indigo-100 dark:bg-indigo-950 overflow-hidden"><div id="audioProgress" class="h-full w-0 bg-violet-600 transition-all duration-500"></div></div>
+          <p id="audioStatus" class="hidden text-xs text-slate-600 dark:text-slate-300"></p>
+
+          <div id="audioResult" class="hidden flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <audio id="audioPlayer" controls class="w-full sm:flex-1"></audio>
+            <a id="audioDownload" href="#" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download audio</a>
+          </div>
+        </div>
+
+        <!-- TAB 1: SMART NOTES -->
+        <div id="panel-notes" class="tab-panel space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Smart Short Revision Notes</h3>
+              <p class="text-xs text-slate-500">Structured for quick understanding, textbook accuracy & exam retention.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="generateModule('notes')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Generate / Regenerate
+              </button>
+              <button onclick="copyModuleText('notes')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+            </div>
+          </div>
+          <div id="content-notes" class="prose dark:prose-invert max-w-none text-sm leading-relaxed">
+            <div class="text-center py-12 text-slate-400 space-y-2">
+              <i data-lucide="file-text" class="w-10 h-10 mx-auto opacity-40"></i>
+              <p class="font-semibold">No notes generated yet.</p>
+              <p class="text-xs">Upload a chapter PDF or paste text above, then click <strong>Generate Smart Notes + 10 Hinglish Stories</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 10 HINGLISH CONCEPT STORIES -->
+        <div id="panel-stories" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">10 Creative Hinglish Concept Stories</h3>
+              <p class="text-xs text-slate-500">10 distinct themes explaining actual chapter concepts in memorable conversational Hinglish.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleAllStories(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Expand All</button>
+              <button onclick="toggleAllStories(false)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Collapse All</button>
+              <button onclick="generateModule('stories')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Regenerate 10 Stories
+              </button>
+            </div>
+          </div>
+          <div id="content-stories" class="space-y-3">
+            <div class="text-center py-12 text-slate-400 space-y-2">
+              <i data-lucide="book-open-check" class="w-10 h-10 mx-auto opacity-40"></i>
+              <p class="font-semibold">10 Hinglish Stories will appear here.</p>
+              <p class="text-xs">Themes: Family Life, Cricket, Bollywood, Friends Comedy, Sci-Fi, Detective, Street Market, Superhero, Royal Kingdom & Career!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: IMPORTANT QUESTIONS & ANSWERS -->
+        <div id="panel-qa" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Exam-Oriented Important Questions & Answers</h3>
+              <p class="text-xs text-slate-500">Very Short (1M), Short (2–3M), Long (5M), Application & HOTS questions with model answers.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="generateModule('qa')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate Q&A Bank
+              </button>
+              <button onclick="copyModuleText('qa')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+            </div>
+          </div>
+          <div id="content-qa" class="space-y-4 text-sm">
+            <div class="text-center py-12 text-slate-400">
+              <p class="font-semibold">Click "Generate Q&A Bank" to create exam-ready questions & model answers from this chapter.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: 20 MCQ PRACTICE ZONE -->
+        <div id="panel-mcq" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Interactive 20-MCQ Practice Test</h3>
+              <p class="text-xs text-slate-500">Attempt all 20 chapter MCQs and submit to check your score and explanations.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="generateModule('mcq')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate 20 MCQs
+              </button>
+            </div>
+          </div>
+          <div id="content-mcq" class="space-y-4">
+            <div class="text-center py-12 text-slate-400">
+              <p class="font-semibold">Click "Generate 20 MCQs" to launch an interactive self-test quiz.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: FORMULA & DEFINITION BANK -->
+        <div id="panel-formulas" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Formula, Equation & Key Definition Bank</h3>
+              <p class="text-xs text-slate-500">All formulas, SI units, symbols, dates, key terms & solved examples in one place.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="generateModule('formulas')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate Formula/Term Bank
+              </button>
+              <button onclick="copyModuleText('formulas')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Copy</button>
+            </div>
+          </div>
+          <div id="content-formulas" class="text-sm leading-relaxed">
+            <div class="text-center py-12 text-slate-400">
+              <p class="font-semibold">Click "Generate Formula/Term Bank" to extract all formulas, units, and definitions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: REAL-LIFE APPLICATIONS -->
+        <div id="panel-reallife" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Real-Life Applications & Career Connections</h3>
+              <p class="text-xs text-slate-500">Discover where this chapter appears in daily life, technology, and future careers.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="generateModule('reallife')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate Real-Life Uses
+              </button>
+              <button onclick="copyModuleText('reallife')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Copy</button>
+            </div>
+          </div>
+          <div id="content-reallife" class="text-sm leading-relaxed">
+            <div class="text-center py-12 text-slate-400">
+              <p class="font-semibold">Click "Generate Real-Life Uses" to see 5+ practical examples and career links.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 7: QUICK REVISION & EXAM BOOSTER -->
+        <div id="panel-booster" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">One-Page Quick Revision & Exam Booster</h3>
+              <p class="text-xs text-slate-500">10 golden points, memory mnemonics, common mistakes to avoid & last-minute checklist.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="generateModule('booster')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate Exam Booster
+              </button>
+              <button onclick="copyModuleText('booster')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Copy</button>
+            </div>
+          </div>
+          <div id="content-booster" class="text-sm leading-relaxed">
+            <div class="text-center py-12 text-slate-400">
+              <p class="font-semibold">Click "Generate Exam Booster" for a high-speed last-minute revision sheet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOWNLOAD & EXPORT CENTER -->
+    <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm no-print">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold flex items-center gap-2 text-indigo-950 dark:text-white">
+            <i data-lucide="download" class="w-5 h-5 text-emerald-600"></i>
+            Download & Study Material Export Center
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Export generated notes, stories, and practice sheets for offline study or classroom distribution.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="downloadNotesTxt()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i> Short Notes (.txt)
+          </button>
+          <button onclick="downloadAllTxt()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="files" class="w-4 h-4 text-violet-600"></i> Complete Package (.txt)
+          </button>
+          <button onclick="downloadWordDoc()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Download Word (.doc)
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+    <strong>BRIGHT FUTURE ACADEMY</strong> – AI Chapter Learning & Revision Studio • Powered by Google Gemini
+  </footer>
+
+  <!-- SAVED CHAPTER HISTORY MODAL -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-xl w-full p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-indigo-600"></i> Saved Chapters History
+        </h3>
+        <button onclick="toggleHistoryModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="historyList" class="max-h-72 overflow-y-auto space-y-2 text-xs">
+        <p class="text-slate-400 text-center py-6">No saved chapters yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-5 right-5 p-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg transition no-print" title="Back to Top">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+    // Tried in order. If one is overloaded ("high demand") or missing, the next is used automatically.
+    const MODEL_CHAIN = [
+      'gemini-3.5-flash-lite',
+      'gemini-flash-lite-latest',
+      'gemini-flash-latest'
+    ];
+    const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
+    const MAX_ATTEMPTS_PER_MODEL = 3;
+    const REQUEST_TIMEOUT_MS = 120000;
+    const modelCooldown = {}; // model -> timestamp until which it is skipped
+    const DEFAULT_API_KEY = ''; // never hard-code a key in a shareable file
+
+    let appState = {
+      mode: 'student',
+      activeTab: 'notes',
+      pdfPages: 0,
+      abortController: null,
+      generated: {
+        notes: '',
+        stories: [],
+        qa: '',
+        mcq: [],
+        formulas: '',
+        reallife: '',
+        booster: ''
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      loadSavedApiKey();
+      setupFileUpload();
+      setupTextAreaListener();
+      updateLevelBadge();
+    });
+
+    // ==========================================
+    // API KEY MANAGEMENT
+    // ==========================================
+    function loadSavedApiKey() {
+      const savedKey = localStorage.getItem('bfa_gemini_api_key');
+      if (savedKey) {
+        document.getElementById('apiKeyInput').value = savedKey;
+        updateApiStatus(true);
+      } else if (DEFAULT_API_KEY) {
+        localStorage.setItem('bfa_gemini_api_key', DEFAULT_API_KEY);
+        document.getElementById('apiKeyInput').value = DEFAULT_API_KEY;
+        updateApiStatus(true);
+      }
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (!key) {
+        showError('Please enter a valid Google Gemini API key.');
+        return;
+      }
+      localStorage.setItem('bfa_gemini_api_key', key);
+      updateApiStatus(true);
+      hideError();
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem('bfa_gemini_api_key');
+      document.getElementById('apiKeyInput').value = '';
+      updateApiStatus(false);
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateApiStatus(connected) {
+      const dot = document.getElementById('apiStatusDot');
+      const text = document.getElementById('apiStatusText');
+      if (connected) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        text.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+        text.textContent = 'API Key Active';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        text.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
+        text.textContent = 'Not Connected';
+      }
+    }
+
+    // ==========================================
+    // FILE UPLOAD & PDF.JS EXTRACTION
+    // ==========================================
+    function setupFileUpload() {
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-indigo-600', 'bg-indigo-100/50');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-indigo-600', 'bg-indigo-100/50');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-indigo-600', 'bg-indigo-100/50');
+        if (e.dataTransfer.files.length) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          handleFile(e.target.files[0]);
+        }
+      });
+    }
+
+    async function handleFile(file) {
+      hideError();
+      const statusEl = document.getElementById('extractionStatus');
+      const titleInput = document.getElementById('chapterNameInput');
+
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+      }
+
+      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+        try {
+          statusEl.textContent = 'Reading PDF...';
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const totalPages = pdf.numPages;
+          appState.pdfPages = totalPages;
+
+          let fullText = '';
+          for (let i = 1; i <= totalPages; i++) {
+            statusEl.textContent = `Extracting Page ${i} of ${totalPages}...`;
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            const pageStr = textContent.items.map(item => item.str).join(' ');
+            fullText += `\n--- Page ${i} ---\n` + pageStr;
+          }
+
+          document.getElementById('chapterTextArea').value = fullText.trim();
+          updateStats();
+          statusEl.textContent = `Chapter Successfully Loaded! (${totalPages} pages extracted)`;
+
+          if (fullText.trim().length < 150) {
+            document.getElementById('scannedWarning').classList.remove('hidden');
+          } else {
+            document.getElementById('scannedWarning').classList.add('hidden');
+          }
+        } catch (err) {
+          showError('Could not read PDF file. Ensure it is not password-protected or corrupted.');
+          statusEl.textContent = 'PDF extraction failed.';
+        }
+      } else if (file.type === 'text/plain' || file.name.toLowerCase().endsWith('.txt')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          appState.pdfPages = 1;
+          document.getElementById('chapterTextArea').value = e.target.result;
+          updateStats();
+          statusEl.textContent = 'TXT Chapter File Loaded!';
+        };
+        reader.readAsText(file);
+      } else {
+        showError('Unsupported file type. Please upload a .PDF or .TXT file.');
+      }
+    }
+
+    function setupTextAreaListener() {
+      let statsFrame = null;
+      document.getElementById('chapterTextArea').addEventListener('input', () => {
+        cancelAnimationFrame(statsFrame);
+        statsFrame = requestAnimationFrame(updateStats);
+      });
+    }
+
+    function updateStats() {
+      const text = document.getElementById('chapterTextArea').value.trim();
+      const chars = text.length;
+      const words = text ? text.split(/\s+/).length : 0;
+
+      document.getElementById('statPages').textContent = appState.pdfPages || (chars > 0 ? 1 : 0);
+      document.getElementById('statChars').textContent = chars.toLocaleString();
+      document.getElementById('statWords').textContent = words.toLocaleString();
+
+      let readyCount = 0;
+      if (appState.generated.notes) readyCount++;
+      if (appState.generated.stories.length) readyCount++;
+      if (appState.generated.qa) readyCount++;
+      if (appState.generated.mcq.length) readyCount++;
+      if (appState.generated.formulas) readyCount++;
+      if (appState.generated.reallife) readyCount++;
+      if (appState.generated.booster) readyCount++;
+      document.getElementById('statModules').textContent = `${readyCount} / 7`;
+    }
+
+    function clearChapterContent() {
+      document.getElementById('chapterTextArea').value = '';
+      document.getElementById('chapterNameInput').value = '';
+      document.getElementById('scannedWarning').classList.add('hidden');
+      appState.pdfPages = 0;
+      updateStats();
+    }
+
+    // ==========================================
+    // UI MODES, TABS & THEME
+    // ==========================================
+    function setAppMode(mode) {
+      appState.mode = mode;
+      const sBtn = document.getElementById('modeStudentBtn');
+      const tBtn = document.getElementById('modeTeacherBtn');
+      const banner = document.getElementById('modeBanner');
+
+      if (mode === 'student') {
+        sBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-indigo-600 text-indigo-900 dark:text-white shadow-sm flex items-center gap-1.5';
+        tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 flex items-center gap-1.5';
+        banner.innerHTML = '<strong>Student Mode Active:</strong> Focuses on easy concept visualization, exam memory tricks, crisp answers, and self-testing.';
+      } else {
+        tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-indigo-600 text-indigo-900 dark:text-white shadow-sm flex items-center gap-1.5';
+        sBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 flex items-center gap-1.5';
+        banner.innerHTML = '<strong>Teacher Mode Active (Bright Future Academy):</strong> Tailors output with board-explanation cues, classroom analogies, common student misconceptions, and ready-to-use test questions.';
+      }
+      lucide.createIcons();
+    }
+
+    function switchTab(tabId) {
+      if (typeof stopSpeaking === 'function') stopSpeaking();
+      const tl = document.getElementById('audioTabLabel'); if (tl && typeof TAB_LABELS !== 'undefined') tl.textContent = 'Reads: ' + (TAB_LABELS[tabId] || tabId);
+      appState.activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+      });
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function updateLevelBadge() {
+      document.getElementById('statLevel').textContent = document.getElementById('classLevelSelect').value;
+    }
+
+    // ==========================================
+    // GEMINI API CALLER
+    // ==========================================
+    // Ask Google which models THIS key can really use (retired models are skipped automatically)
+    let discoveredModels = null;
+    async function listModels(apiKey) {
+      if (discoveredModels) return discoveredModels;
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(apiKey)}`);
+        if (r.ok) {
+          const d = await r.json();
+          discoveredModels = (d.models || [])
+            .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+            .map(m => m.name.replace(/^models\//, ''));
+        }
+      } catch (e) { /* offline or blocked: fall back to the built-in lists */ }
+      return discoveredModels || [];
+    }
+
+    async function getTextModels(apiKey) {
+      const all = await listModels(apiKey);
+      if (!all.length) return MODEL_CHAIN.slice();
+      const bad = /tts|image|live|audio|embed|robotics|computer|veo|imagen|gemma|learnlm|aqa|exp/i;
+      const flash = all.filter(m => /^gemini-/.test(m) && /flash/.test(m) && !bad.test(m));
+      const rest = flash.filter(m => !MODEL_CHAIN.includes(m)).sort().reverse();
+      const ordered = MODEL_CHAIN.filter(m => flash.includes(m)).concat(rest);
+      return (ordered.length ? ordered : MODEL_CHAIN.slice()).slice(0, 4);
+    }
+
+    async function getTtsModels(apiKey) {
+      const all = (await listModels(apiKey)).filter(m => /tts/i.test(m));
+      if (!all.length) return TTS_MODELS.slice();
+      const ordered = TTS_MODELS.filter(m => all.includes(m)).concat(all.filter(m => !TTS_MODELS.includes(m)).sort().reverse());
+      return ordered.slice(0, 3);
+    }
+
+    function setBusyStatus(msg) {
+      const el = document.getElementById('loadingSub');
+      if (el && !document.getElementById('loadingBanner').classList.contains('hidden')) el.textContent = msg;
+    }
+
+    function sleep(ms, signal) {
+      return new Promise((resolve, reject) => {
+        const t = setTimeout(resolve, ms);
+        signal.addEventListener('abort', () => { clearTimeout(t); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
+      });
+    }
+
+    async function fetchWithTimeout(url, options, userSignal) {
+      const ctrl = new AbortController();
+      const onAbort = () => ctrl.abort();
+      userSignal.addEventListener('abort', onAbort, { once: true });
+      const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } catch (e) {
+        if (userSignal.aborted) throw new DOMException('Aborted', 'AbortError');
+        throw new Error('Network problem or the server took too long to answer.');
+      } finally {
+        clearTimeout(timer);
+        userSignal.removeEventListener('abort', onAbort);
+      }
+    }
+
+    async function callGeminiAPI(promptText, expectJson = false) {
+      const apiKey = document.getElementById('apiKeyInput').value.trim() || localStorage.getItem('bfa_gemini_api_key');
+      if (!apiKey) {
+        throw new Error('Missing Gemini API Key. Please paste and save your API key at the top.');
+      }
+
+      appState.abortController = new AbortController();
+      const signal = appState.abortController.signal;
+
+      const bodyPayload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { temperature: 0.55 }
+      };
+      if (expectJson) bodyPayload.generationConfig.responseMimeType = 'application/json';
+      const body = JSON.stringify(bodyPayload);
+
+      const now = Date.now();
+      const available = await getTextModels(apiKey);
+      let models = available.filter(m => (modelCooldown[m] || 0) < now);
+      if (!models.length) models = available.slice();
+      // Only one usable model? Be extra patient with it.
+      const maxAttempts = models.length === 1 ? 6 : MAX_ATTEMPTS_PER_MODEL;
+
+      let lastMsg = '';
+      let busyMsg = '';
+      for (let mi = 0; mi < models.length; mi++) {
+        const model = models[mi];
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          let response;
+          try {
+            response = await fetchWithTimeout(`${GEMINI_BASE}${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body
+            }, signal);
+          } catch (e) {
+            if (e.name === 'AbortError') throw e;
+            lastMsg = e.message;
+            if (attempt < maxAttempts) {
+              setBusyStatus(`Connection hiccup – retrying (${attempt}/${maxAttempts})...`);
+              await sleep(1000 * attempt, signal);
+            }
+            continue;
+          }
+
+          if (response.ok) {
+            const data = await response.json();
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const rawText = parts.map(p => p.text || '').join('').trim();
+            if (rawText) return rawText;
+            lastMsg = data?.promptFeedback?.blockReason
+              ? `The request was blocked (${data.promptFeedback.blockReason}). Try different chapter text.`
+              : 'Empty response received from Gemini API.';
+            if (attempt < maxAttempts) { await sleep(800, signal); continue; }
+            break;
+          }
+
+          const errData = await response.json().catch(() => ({}));
+          const msg = errData?.error?.message || `API Error (${response.status})`;
+          lastMsg = msg;
+
+          if (response.status === 401 || response.status === 403 || (response.status === 400 && /api key/i.test(msg))) {
+            throw new Error(`Invalid or unauthorized API Key: ${msg}. Please verify your key (get one from Google AI Studio).`);
+          }
+          if (response.status === 404 || response.status === 400) {
+            modelCooldown[model] = Date.now() + 60 * 60 * 1000; // model unavailable / unsupported: skip for an hour
+            break;
+          }
+          if (RETRYABLE_STATUS.has(response.status)) {
+            busyMsg = msg;
+            if (attempt < maxAttempts) {
+              const retryAfter = parseFloat(response.headers.get('retry-after')) * 1000;
+              const backoff = Math.min(1500 * Math.pow(2, attempt - 1), 10000) + Math.random() * 500;
+              const wait = Number.isFinite(retryAfter) ? Math.min(retryAfter, 15000) : backoff;
+              setBusyStatus(response.status === 503
+                ? `Google is busy right now – retrying automatically (${attempt}/${maxAttempts})...`
+                : `Waiting for the service to be ready (${attempt}/${maxAttempts})...`);
+              await sleep(wait, signal);
+              continue;
+            }
+            break;
+          }
+          throw new Error(msg);
+        }
+
+        // this model failed: rest it for 2 minutes and move on to the next one
+        modelCooldown[model] = Math.max(modelCooldown[model] || 0, Date.now() + 2 * 60 * 1000);
+        if (mi < models.length - 1) setBusyStatus('Switching to a backup AI model...');
+      }
+
+      if (busyMsg) {
+        throw new Error('Google\'s AI is very busy right now (high demand). I retried several times automatically. Nothing is wrong with your file or key – please wait 1–2 minutes and press the button again.');
+      }
+      throw new Error(`Could not get an answer from the AI (${lastMsg || 'unknown error'}).`);
+    }
+
+    function cancelGeneration() {
+      if (appState.abortController) {
+        appState.abortController.abort();
+        hideLoading();
+      }
+    }
+
+    // ==========================================
+    // PROMPT ENGINEERING & MODULE GENERATION
+    // ==========================================
+    function getContextHeader() {
+      const chapterText = document.getElementById('chapterTextArea').value.trim();
+      if (!chapterText || chapterText.length < 30) {
+        throw new Error('Please upload a chapter PDF/TXT or paste at least a paragraph of chapter text first.');
+      }
+      const safeText = chapterText.length > 48000 ? chapterText.slice(0, 48000) + '\n...[Truncated for length]' : chapterText;
+      const chapterName = document.getElementById('chapterNameInput').value.trim() || 'Uploaded Chapter';
+      const classLevel = document.getElementById('classLevelSelect').value;
+      const subject = document.getElementById('subjectSelect').value;
+      const language = document.getElementById('languageSelect').value;
+      const difficulty = document.getElementById('difficultySelect').value;
+      const persona = appState.mode === 'teacher'
+        ? 'Senior Academic Educator preparing classroom teaching notes & explanations for Bright Future Academy.'
+        : 'Expert Student Mentor helping a student score top marks with crystal-clear understanding.';
+
+      return {
+        safeText,
+        meta: `Brand: BRIGHT FUTURE ACADEMY
+Role: ${persona}
+Chapter: ${chapterName}
+Class/Level: ${classLevel}
+Subject: ${subject}
+Preferred Language: ${language}
+Difficulty: ${difficulty}
+STRICT RULE: Base everything strictly on the provided chapter content. Do not invent facts or formulas.`
+      };
+    }
+
+    async function generateCorePackage() {
+      try {
+        hideError();
+        getContextHeader();
+        showLoading('Step 1/2: Generating Smart Revision Notes...', 'Structuring definitions, formulas, and key points...');
+        await generateModule('notes', true);
+
+        showLoading('Step 2/2: Crafting 10 Unique Hinglish Concept Stories...', 'Building 10 different theme stories (Cricket, Bollywood, Family, Sci-Fi, etc.)...');
+        await generateModule('stories', true);
+
+        saveToHistory();
+        hideLoading();
+        switchTab('notes');
+        document.getElementById('panel-notes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        hideLoading();
+        if (err.name !== 'AbortError') showError(err.message);
+      }
+    }
+
+    async function generateModule(moduleType, silent = false) {
+      try {
+        if (!silent) hideError();
+        const { safeText, meta } = getContextHeader();
+
+        if (!silent) {
+          const labels = {
+            notes: 'Creating Smart Short Revision Notes...',
+            stories: 'Writing 10 Creative Hinglish Concept Stories...',
+            qa: 'Preparing Exam-Oriented Q&A Bank...',
+            mcq: 'Generating 20 Interactive Chapter MCQs...',
+            formulas: 'Extracting Formula & Definition Bank...',
+            reallife: 'Analyzing Real-Life Applications...',
+            booster: 'Building Last-Minute Exam Booster Sheet...'
+          };
+          showLoading(labels[moduleType], 'Bright Future AI is processing your chapter...');
+        }
+
+        if (moduleType === 'notes') {
+          const prompt = `${meta}
+
+Create comprehensive, crisp, exam-focused SMART SHORT REVISION NOTES from the chapter text below.
+Use clean HTML formatting (<h3>, <h4>, <ul>, <li>, <strong>, <table>) — DO NOT wrap in markdown \`\`\`html blocks, just return clean HTML tags directly.
+Include these exact sections:
+1. Chapter Introduction (2-3 crisp lines)
+2. Core Concepts Explained Simply
+3. Important Definitions & Keywords (bold key terms)
+4. Important Formulas / Equations / Rules (if applicable)
+5. Key Comparisons / Differences Table (if applicable)
+6. Common Exam Mistakes & Examiner Tips
+7. One-Minute Quick Summary
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const htmlOut = cleanHtmlResponse(await callGeminiAPI(prompt, false));
+          appState.generated.notes = htmlOut;
+          document.getElementById('content-notes').innerHTML = htmlOut;
+
+        } else if (moduleType === 'stories') {
+          const prompt = `${meta}
+
+Generate EXACTLY 10 DIFFERENT, creative, concept-accurate HINGLISH stories based strictly on the concepts in the chapter text below.
+Every story MUST teach real chapter concepts accurately using natural conversational Hinglish (Hindi + English mix) without distorting scientific/textbook facts.
+
+Use these EXACT 10 Themes in order:
+1. Indian Household & Family Life
+2. Cricket Match Analogy
+3. Bollywood Movie Drama
+4. Two Friends Comedy Banter
+5. Sci-Fi & Time Travel Adventure
+6. Detective & Mystery Investigation
+7. Street Food & Market Business
+8. Superhero & Gaming World
+9. Historical & Royal Kingdom
+10. Motivational & Real-World Career
+
+Return ONLY a valid JSON array of 10 objects with this exact schema:
+[
+  {
+    "number": 1,
+    "theme": "Indian Household & Family Life",
+    "title": "Creative Catchy Title",
+    "characters": "Main characters in the story",
+    "narrative": "Engaging 150-220 word Hinglish story explaining specific chapter concepts clearly",
+    "conceptsCovered": "Comma-separated chapter topics/terms taught",
+    "realLifeConnection": "How this connects to daily life",
+    "moral": "1-2 line Concept Moral / Exam Takeaway"
+  }
+]
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const jsonText = await callGeminiAPI(prompt, true);
+          const stories = JSON.parse(jsonText);
+          appState.generated.stories = stories;
+          renderStories(stories);
+
+        } else if (moduleType === 'qa') {
+          const prompt = `${meta}
+
+Generate a complete, high-scoring IMPORTANT QUESTIONS & ANSWERS bank from the chapter text below.
+Return clean HTML tags (<h3>, <div>, <p>, <ul>, <li>, <strong>) directly without markdown code fences.
+Include:
+- 5 Very Short Answer Questions (1 Mark each) with crisp answers
+- 5 Short Answer Questions (2-3 Marks each) with bulleted model answers & bold keywords
+- 3 Long Answer Questions (5 Marks each) with structured step-by-step answers
+- 3 HOTS (Higher Order Thinking Skills) / Application Questions with answers
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const htmlOut = cleanHtmlResponse(await callGeminiAPI(prompt, false));
+          appState.generated.qa = htmlOut;
+          document.getElementById('content-qa').innerHTML = htmlOut;
+
+        } else if (moduleType === 'mcq') {
+          const prompt = `${meta}
+
+Generate EXACTLY 20 conceptual and exam-oriented Multiple Choice Questions (MCQs) strictly based on the chapter text below.
+Return ONLY a valid JSON array of 20 objects with this schema:
+[
+  {
+    "question": "Clear question text",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correctIndex": 0,
+    "explanation": "Brief explanation of why this option is correct",
+    "concept": "Topic name tested"
+  }
+]
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const jsonText = await callGeminiAPI(prompt, true);
+          const mcqs = JSON.parse(jsonText);
+          appState.generated.mcq = mcqs;
+          renderMcqQuiz(mcqs);
+
+        } else if (moduleType === 'formulas') {
+          const prompt = `${meta}
+
+Extract a complete FORMULA, EQUATION & KEY DEFINITION BANK from the chapter text below.
+If Science/Maths: list all formulas, SI units, symbols/variables, laws, and 2 solved numerical/concept examples.
+If Social Science/Commerce/Languages: list all key terms, important dates/events, key personalities, and structured comparison tables.
+Return clean HTML tags directly without markdown fences.
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const htmlOut = cleanHtmlResponse(await callGeminiAPI(prompt, false));
+          appState.generated.formulas = htmlOut;
+          document.getElementById('content-formulas').innerHTML = htmlOut;
+
+        } else if (moduleType === 'reallife') {
+          const prompt = `${meta}
+
+Explain 6 detailed REAL-LIFE APPLICATIONS & CAREER CONNECTIONS of the concepts in this chapter.
+Include: Daily life uses, Modern technology examples, Industry/Career connections, and Why studying this chapter matters.
+Return clean HTML tags directly without markdown fences.
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const htmlOut = cleanHtmlResponse(await callGeminiAPI(prompt, false));
+          appState.generated.reallife = htmlOut;
+          document.getElementById('content-reallife').innerHTML = htmlOut;
+
+        } else if (moduleType === 'booster') {
+          const prompt = `${meta}
+
+Create a ONE-PAGE LAST-MINUTE EXAM BOOSTER SHEET for this chapter.
+Include:
+1. Top 10 Golden Exam Points
+2. 5 Must-Memorize Definitions
+3. Memory Tricks & Mnemonics (funny/easy ways to remember lists or formulas)
+4. Top 5 Common Mistakes Students Make in Exams
+5. Last-Minute 5-Minute Revision Checklist
+Return clean HTML tags directly without markdown fences.
+
+CHAPTER TEXT:
+${safeText}`;
+
+          const htmlOut = cleanHtmlResponse(await callGeminiAPI(prompt, false));
+          appState.generated.booster = htmlOut;
+          document.getElementById('content-booster').innerHTML = htmlOut;
+        }
+
+        updateStats();
+        saveToHistory();
+        if (!silent) hideLoading();
+      } catch (err) {
+        if (!silent) hideLoading();
+        if (err.name !== 'AbortError') showError(err.message);
+      }
+    }
+
+    function cleanHtmlResponse(str) {
+      return str.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
+    }
+
+    // ==========================================
+    // RENDERERS: STORIES & INTERACTIVE MCQS
+    // ==========================================
+    function renderStories(stories) {
+      const container = document.getElementById('content-stories');
+      if (!Array.isArray(stories) || !stories.length) {
+        container.innerHTML = '<p class="text-rose-500 text-sm">Could not parse stories. Please click Regenerate.</p>';
+        return;
+      }
+
+      container.innerHTML = stories.map((s, idx) => `
+        <div class="story-card border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden bg-slate-50/50 dark:bg-slate-800/40 transition">
+          <button type="button" onclick="toggleSingleStory(${idx})" class="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Story #${s.number || idx + 1}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">${escapeHtml(s.theme)}</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(s.title)}</h4>
+            </div>
+            <i data-lucide="chevron-down" id="story-icon-${idx}" class="w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+          </button>
+
+          <div id="story-body-${idx}" class="p-4 pt-0 border-t border-slate-200/70 dark:border-slate-700/70 space-y-3 text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 text-xs text-slate-500 dark:text-slate-400">
+              <span><strong>Characters:</strong> ${escapeHtml(s.characters)}</span>
+              <button onclick="copySingleStory(${idx})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold hover:text-indigo-600 flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i> Copy Story
+              </button>
+            </div>
+            <p class="leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">${escapeHtml(s.narrative)}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+              <div class="p-3 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/50 text-xs">
+                <strong class="text-indigo-900 dark:text-indigo-300 block mb-0.5">Chapter Concepts Covered:</strong>
+                <span>${escapeHtml(s.conceptsCovered)}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs">
+                <strong class="text-amber-900 dark:text-amber-300 block mb-0.5">Concept Moral & Exam Takeaway:</strong>
+                <span>${escapeHtml(s.moral)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function toggleSingleStory(idx) {
+      const body = document.getElementById(`story-body-${idx}`);
+      const icon = document.getElementById(`story-icon-${idx}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function toggleAllStories(expand) {
+      appState.generated.stories.forEach((_, idx) => {
+        const body = document.getElementById(`story-body-${idx}`);
+        const icon = document.getElementById(`story-icon-${idx}`);
+        if (body) body.classList.toggle('hidden', !expand);
+        if (icon) icon.classList.toggle('rotate-180', !expand);
+      });
+    }
+
+    function copySingleStory(idx) {
+      const s = appState.generated.stories[idx];
+      if (!s) return;
+      const text = `Story #${s.number}: ${s.title} (${s.theme})\nCharacters: ${s.characters}\n\n${s.narrative}\n\nConcepts Covered: ${s.conceptsCovered}\nConcept Moral: ${s.moral}`;
+      navigator.clipboard.writeText(text);
+      alert(`Story #${s.number} copied to clipboard!`);
+    }
+
+    function renderMcqQuiz(mcqs) {
+      const container = document.getElementById('content-mcq');
+      if (!Array.isArray(mcqs) || !mcqs.length) return;
+
+      let html = `<div id="mcqScoreBanner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold flex items-center justify-between"></div>`;
+
+      html += mcqs.map((q, qIdx) => `
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 space-y-2.5" id="mcq-card-${qIdx}">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold text-slate-900 dark:text-white"><span class="text-indigo-600">Q${qIdx + 1}.</span> ${escapeHtml(q.question)}</p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 shrink-0">${escapeHtml(q.concept || 'Concept')}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer hover:border-indigo-400 text-xs font-medium" id="mcq-opt-${qIdx}-${oIdx}">
+                <input type="radio" name="mcq_${qIdx}" value="${oIdx}" class="accent-indigo-600" />
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mcq-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
+            <strong>Explanation:</strong> ${escapeHtml(q.explanation)}
+          </div>
+        </div>
+      `).join('');
+
+      html += `
+        <div class="flex items-center gap-3 pt-2 no-print">
+          <button onclick="submitMcqQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow">
+            Submit Quiz & Check Score
+          </button>
+          <button onclick="renderMcqQuiz(appState.generated.mcq)" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">
+            Reset Quiz
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitMcqQuiz() {
+      const mcqs = appState.generated.mcq;
+      let score = 0;
+
+      mcqs.forEach((q, qIdx) => {
+        const selected = document.querySelector(`input[name="mcq_${qIdx}"]:checked`);
+        const userAns = selected ? parseInt(selected.value, 10) : -1;
+        const expBox = document.getElementById(`mcq-exp-${qIdx}`);
+        expBox.classList.remove('hidden');
+
+        q.options.forEach((_, oIdx) => {
+          const label = document.getElementById(`mcq-opt-${qIdx}-${oIdx}`);
+          if (oIdx === q.correctIndex) {
+            label.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'font-bold');
+          } else if (oIdx === userAns && userAns !== q.correctIndex) {
+            label.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/50');
+          }
+        });
+
+        if (userAns === q.correctIndex) score++;
+      });
+
+      const pct = Math.round((score / mcqs.length) * 100);
+      const banner = document.getElementById('mcqScoreBanner');
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <span>Your Score: ${score} / ${mcqs.length} (${pct}%)</span>
+        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">${pct >= 80 ? 'Outstanding!' : pct >= 50 ? 'Good Effort! Review explanations below.' : 'Needs Revision – Read the 10 Hinglish Stories!'}</span>
+      `;
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // ==========================================
+    // SEARCH, COPY & EXPORT SYSTEM
+    // ==========================================
+    function filterActiveTabContent() {
+      const query = document.getElementById('contentSearchInput').value.toLowerCase().trim();
+      const panel = document.getElementById(`content-${appState.activeTab}`);
+      if (!panel) return;
+
+      if (appState.activeTab === 'stories') {
+        document.querySelectorAll('.story-card').forEach(card => {
+          card.style.display = card.textContent.toLowerCase().includes(query) ? '' : 'none';
+        });
+      } else {
+        Array.from(panel.children).forEach(el => {
+          el.style.display = el.textContent.toLowerCase().includes(query) ? '' : 'none';
+        });
+      }
+    }
+
+    function copyModuleText(mod) {
+      const el = document.getElementById(`content-${mod}`);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText);
+      alert('Content copied to clipboard!');
+    }
+
+    function buildCompiledPlainText(notesOnly = false) {
+      const chName = document.getElementById('chapterNameInput').value.trim() || 'Chapter Study Package';
+      const cls = document.getElementById('classLevelSelect').value;
+      const sub = document.getElementById('subjectSelect').value;
+
+      let out = `====================================================\n`;
+      out += `BRIGHT FUTURE ACADEMY – AI CHAPTER LEARNING STUDIO\n`;
+      out += `Chapter: ${chName} | Level: ${cls} | Subject: ${sub}\n`;
+      out += `====================================================\n\n`;
+
+      const notesText = document.getElementById('content-notes').innerText;
+      if (appState.generated.notes) {
+        out += `--- 1. SMART REVISION NOTES ---\n${notesText}\n\n`;
+      }
+      if (notesOnly) return out;
+
+      if (appState.generated.stories.length) {
+        out += `--- 2. 10 HINGLISH CONCEPT STORIES ---\n\n`;
+        appState.generated.stories.forEach(s => {
+          out += `Story #${s.number}: ${s.title} [${s.theme}]\nCharacters: ${s.characters}\n${s.narrative}\nConcepts: ${s.conceptsCovered}\nMoral: ${s.moral}\n----------------------------------------------------\n\n`;
+        });
+      }
+      if (appState.generated.qa) out += `--- 3. IMPORTANT Q&A ---\n${document.getElementById('content-qa').innerText}\n\n`;
+      if (appState.generated.formulas) out += `--- 4. FORMULA & DEFINITION BANK ---\n${document.getElementById('content-formulas').innerText}\n\n`;
+      if (appState.generated.reallife) out += `--- 5. REAL-LIFE APPLICATIONS ---\n${document.getElementById('content-reallife').innerText}\n\n`;
+      if (appState.generated.booster) out += `--- 6. EXAM BOOSTER ---\n${document.getElementById('content-booster').innerText}\n\n`;
+
+      return out;
+    }
+
+    function downloadNotesTxt() {
+      if (!appState.generated.notes) return showError('Please generate Smart Notes first before downloading.');
+      triggerDownload(buildCompiledPlainText(true), 'BrightFuture_ShortNotes.txt', 'text/plain');
+    }
+
+    function downloadAllTxt() {
+      if (!appState.generated.notes && !appState.generated.stories.length) {
+        return showError('Generate learning content first before exporting.');
+      }
+      triggerDownload(buildCompiledPlainText(false), 'BrightFuture_CompleteChapterPackage.txt', 'text/plain');
+    }
+
+    function downloadWordDoc() {
+      if (!appState.generated.notes && !appState.generated.stories.length) {
+        return showError('Generate learning content first before downloading Word file.');
+      }
+      const chName = document.getElementById('chapterNameInput').value.trim() || 'Chapter Notes';
+      const cls = document.getElementById('classLevelSelect').value;
+      const sub = document.getElementById('subjectSelect').value;
+
+      let storiesHtml = '';
+      if (appState.generated.stories.length) {
+        storiesHtml = `<h2>2. 10 Hinglish Concept Stories</h2>` + appState.generated.stories.map(s => `
+          <div style="margin-bottom:16px; border:1px solid #ccc; padding:10px;">
+            <h3>Story #${s.number}: ${escapeHtml(s.title)} (${escapeHtml(s.theme)})</h3>
+            <p><strong>Characters:</strong> ${escapeHtml(s.characters)}</p>
+            <p>${escapeHtml(s.narrative)}</p>
+            <p><strong>Concepts Covered:</strong> ${escapeHtml(s.conceptsCovered)}</p>
+            <p><strong>Concept Moral:</strong> ${escapeHtml(s.moral)}</p>
+          </div>
+        `).join('');
+      }
+
+      const docHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${escapeHtml(chName)}</title></head>
+        <body style="font-family: Arial, sans-serif; line-height: 1.5;">
+          <h1 style="color:#1e1b4b;">BRIGHT FUTURE ACADEMY – AI LEARNING STUDIO</h1>
+          <p><strong>Chapter:</strong> ${escapeHtml(chName)} | <strong>Class:</strong> ${escapeHtml(cls)} | <strong>Subject:</strong> ${escapeHtml(sub)}</p>
+          <hr/>
+          ${appState.generated.notes ? `<h2>1. Smart Revision Notes</h2>${appState.generated.notes}` : ''}
+          ${storiesHtml}
+          ${appState.generated.qa ? `<h2>3. Important Questions & Answers</h2>${appState.generated.qa}` : ''}
+          ${appState.generated.formulas ? `<h2>4. Formula & Definition Bank</h2>${appState.generated.formulas}` : ''}
+          ${appState.generated.reallife ? `<h2>5. Real-Life Applications</h2>${appState.generated.reallife}` : ''}
+          ${appState.generated.booster ? `<h2>6. Exam Booster</h2>${appState.generated.booster}` : ''}
+        </body></html>
+      `;
+
+      triggerDownload(docHtml, `${chName.replace(/\s+/g, '_')}_BrightFuture.doc`, 'application/msword');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // LOCALSTORAGE HISTORY & WORKSPACE RESET
+    // ==========================================
+    function saveToHistory() {
+      const chName = document.getElementById('chapterNameInput').value.trim() || 'Untitled Chapter';
+      const history = JSON.parse(localStorage.getItem('bfa_chapter_history') || '[]');
+      const entry = {
+        id: Date.now(),
+        title: chName,
+        date: new Date().toLocaleDateString(),
+        classLevel: document.getElementById('classLevelSelect').value,
+        subject: document.getElementById('subjectSelect').value,
+        generated: appState.generated
+      };
+      const filtered = history.filter(h => h.title !== chName);
+      filtered.unshift(entry);
+      localStorage.setItem('bfa_chapter_history', JSON.stringify(filtered.slice(0, 10)));
+    }
+
+    function toggleHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        const history = JSON.parse(localStorage.getItem('bfa_chapter_history') || '[]');
+        const list = document.getElementById('historyList');
+        if (!history.length) {
+          list.innerHTML = '<p class="text-slate-400 text-center py-6">No saved chapters found.</p>';
+          return;
+        }
+        list.innerHTML = history.map(item => `
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-slate-800 dark:text-white">${escapeHtml(item.title)}</p>
+              <p class="text-[11px] text-slate-500">${item.classLevel} • ${item.subject} • Saved ${item.date}</p>
+            </div>
+            <button onclick="loadHistoryItem(${item.id})" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Load</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function loadHistoryItem(id) {
+      const history = JSON.parse(localStorage.getItem('bfa_chapter_history') || '[]');
+      const item = history.find(h => h.id === id);
+      if (!item) return;
+
+      document.getElementById('chapterNameInput').value = item.title;
+      appState.generated = item.generated;
+
+      if (item.generated.notes) document.getElementById('content-notes').innerHTML = item.generated.notes;
+      if (item.generated.stories?.length) renderStories(item.generated.stories);
+      if (item.generated.qa) document.getElementById('content-qa').innerHTML = item.generated.qa;
+      if (item.generated.mcq?.length) renderMcqQuiz(item.generated.mcq);
+      if (item.generated.formulas) document.getElementById('content-formulas').innerHTML = item.generated.formulas;
+      if (item.generated.reallife) document.getElementById('content-reallife').innerHTML = item.generated.reallife;
+      if (item.generated.booster) document.getElementById('content-booster').innerHTML = item.generated.booster;
+
+      updateStats();
+      toggleHistoryModal();
+    }
+
+    function resetWorkspace() {
+      if (!confirm('Reset current workspace and clear generated outputs? (Your saved API key and History will remain safe.)')) return;
+      stopSpeaking(); clearAudioResult();
+      clearChapterContent();
+      appState.generated = { notes: '', stories: [], qa: '', mcq: [], formulas: '', reallife: '', booster: '' };
+      document.getElementById('content-notes').innerHTML = '<p class="text-center py-12 text-slate-400">Workspace reset. Upload a chapter to start.</p>';
+      document.getElementById('content-stories').innerHTML = '<p class="text-center py-12 text-slate-400">10 Hinglish Stories will appear here.</p>';
+      document.getElementById('content-qa').innerHTML = '<p class="text-center py-12 text-slate-400">Click "Generate Q&A Bank" to create questions.</p>';
+      document.getElementById('content-mcq').innerHTML = '<p class="text-center py-12 text-slate-400">Click "Generate 20 MCQs" to start quiz.</p>';
+      document.getElementById('content-formulas').innerHTML = '<p class="text-center py-12 text-slate-400">Click "Generate Formula/Term Bank".</p>';
+      document.getElementById('content-reallife').innerHTML = '<p class="text-center py-12 text-slate-400">Click "Generate Real-Life Uses".</p>';
+      document.getElementById('content-booster').innerHTML = '<p class="text-center py-12 text-slate-400">Click "Generate Exam Booster".</p>';
+      updateStats();
+    }
+
+    // ==========================================
+    // HELPERS: LOADING, ERRORS, XSS ESCAPING
+    // ==========================================
+    function showLoading(title, sub) {
+      document.getElementById('loadingTitle').textContent = title;
+      document.getElementById('loadingSub').textContent = sub;
+      document.getElementById('loadingBanner').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingBanner').classList.add('hidden');
+    }
+
+    function showError(msg) {
+      document.getElementById('errorMessage').textContent = msg;
+      document.getElementById('errorBanner').classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('errorBanner').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ==========================================
+    // AUDIO: READ ALOUD + DOWNLOADABLE AUDIO FILE
+    // ==========================================
+    const TAB_LABELS = { notes: 'Smart Notes', stories: 'Hinglish Stories', qa: 'Q&A Bank', mcq: 'MCQ Quiz', formulas: 'Formulas & Terms', reallife: 'Real-Life Uses', booster: 'Exam Booster' };
+    const TTS_MODELS = ['gemini-3.1-flash-tts-preview'];
+    const TTS_VOICES = ['Kore', 'Puck', 'Charon', 'Aoede', 'Fenrir', 'Leda', 'Zephyr'];
+    const audioState = { speaking: false, paused: false, queue: [], idx: 0, busy: false, ctrl: null, wavUrl: null, cache: new Map() };
+
+    function initAudioBar() {
+      const tv = document.getElementById('ttsVoice');
+      tv.innerHTML = TTS_VOICES.map(v => `<option value="${v}">${v}</option>`).join('');
+      const tl = document.getElementById('audioTabLabel');
+      if (tl) tl.textContent = 'Reads: ' + TAB_LABELS[appState.activeTab];
+      if ('speechSynthesis' in window) {
+        populateVoices();
+        speechSynthesis.addEventListener?.('voiceschanged', populateVoices);
+      } else {
+        document.getElementById('btnListen').disabled = true;
+      }
+    }
+
+    function populateVoices() {
+      const sel = document.getElementById('speakVoice');
+      const voices = speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const prev = sel.value;
+      sel.innerHTML = voices.map((v, i) => `<option value="${i}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+      let pick = voices.findIndex(v => /en[-_]IN/i.test(v.lang));
+      if (pick < 0) pick = voices.findIndex(v => /^en/i.test(v.lang));
+      if (prev && voices[prev]) pick = parseInt(prev, 10);
+      sel.value = String(Math.max(pick, 0));
+    }
+
+    function getSpeakText() {
+      const tab = appState.activeTab;
+      let raw = '';
+      if (tab === 'stories') {
+        raw = (appState.generated.stories || []).map(s => `Story ${s.number}. ${s.title}. ${s.narrative} Moral. ${s.moral}`).join('\n');
+      } else {
+        const el = document.getElementById('content-' + tab);
+        raw = el ? el.innerText : '';
+      }
+      return raw.replace(/[•▪◦●*#|_`~]+/g, ' ')
+        .split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+        .map(l => /[.!?:;।]$/.test(l) ? l : l + '.')
+        .join(' ');
+    }
+
+    function hasRealContent(text) {
+      return text.length >= 60 && !/will appear here|Click "Generate|Workspace reset/i.test(text.slice(0, 120));
+    }
+
+    function splitChunks(text, max) {
+      const sentences = text.match(/[^.!?।]+[.!?।]*\s*/g) || [text];
+      const out = []; let cur = '';
+      for (let sRaw of sentences) {
+        while (sRaw.length > max) { // very long sentence: cut at a space
+          let cut = sRaw.lastIndexOf(' ', max); if (cut < max * 0.5) cut = max;
+          if (cur) { out.push(cur.trim()); cur = ''; }
+          out.push(sRaw.slice(0, cut).trim()); sRaw = sRaw.slice(cut);
+        }
+        if ((cur + sRaw).length > max) { out.push(cur.trim()); cur = sRaw; } else cur += sRaw;
+      }
+      if (cur.trim()) out.push(cur.trim());
+      return out.filter(Boolean);
+    }
+
+    function setAudioStatus(msg, isError = false) {
+      const el = document.getElementById('audioStatus');
+      el.textContent = msg;
+      el.classList.toggle('hidden', !msg);
+      el.classList.toggle('text-rose-600', isError);
+      el.classList.toggle('dark:text-rose-300', isError);
+    }
+
+    // ---------- Instant read-aloud (device voice) ----------
+    function updateSpeakButtons() {
+      document.getElementById('btnListen').disabled = audioState.speaking;
+      document.getElementById('btnPause').disabled = !audioState.speaking;
+      document.getElementById('btnStopSpeak').disabled = !audioState.speaking;
+      document.getElementById('pauseLabel').textContent = audioState.paused ? 'Resume' : 'Pause';
+    }
+
+    function startSpeaking() {
+      if (!('speechSynthesis' in window)) { setAudioStatus('This browser cannot read aloud. Try Chrome or Edge, or use "Create audio file".', true); return; }
+      stopSpeaking();
+      const text = getSpeakText();
+      if (!hasRealContent(text)) { setAudioStatus('Nothing to read yet. Generate this tab first.', true); return; }
+      audioState.queue = splitChunks(text, 220);
+      audioState.idx = 0; audioState.speaking = true; audioState.paused = false;
+      setAudioStatus('');
+      updateSpeakButtons();
+      speakNext();
+    }
+
+    function speakNext() {
+      if (!audioState.speaking) return;
+      if (audioState.idx >= audioState.queue.length) { audioState.speaking = false; setAudioStatus('Finished reading.'); updateSpeakButtons(); return; }
+      const u = new SpeechSynthesisUtterance(audioState.queue[audioState.idx]);
+      const voices = speechSynthesis.getVoices();
+      const v = voices[parseInt(document.getElementById('speakVoice').value, 10)];
+      if (v) { u.voice = v; u.lang = v.lang; }
+      u.rate = parseFloat(document.getElementById('speakRate').value) || 1;
+      u.onstart = () => setAudioStatus(`Reading ${audioState.idx + 1} / ${audioState.queue.length}`);
+      u.onend = () => { audioState.idx++; speakNext(); };
+      u.onerror = (e) => { if (e.error === 'canceled' || e.error === 'interrupted') return; audioState.idx++; speakNext(); };
+      speechSynthesis.speak(u);
+    }
+
+    function togglePauseSpeaking() {
+      if (!audioState.speaking) return;
+      if (audioState.paused) { speechSynthesis.resume(); audioState.paused = false; }
+      else { speechSynthesis.pause(); audioState.paused = true; }
+      updateSpeakButtons();
+    }
+
+    function stopSpeaking() {
+      const was = audioState.speaking;
+      audioState.speaking = false; audioState.paused = false;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      updateSpeakButtons();
+      if (was) setAudioStatus('');
+    }
+
+    // ---------- Downloadable audio (Gemini voice -> WAV) ----------
+    function b64ToBytes(b64) {
+      const bin = atob(b64); const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function pcmToWavBlob(pcm, rate) {
+      const buf = new ArrayBuffer(44 + pcm.length); const v = new DataView(buf);
+      const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + pcm.length, true); w(8, 'WAVE'); w(12, 'fmt ');
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+      w(36, 'data'); v.setUint32(40, pcm.length, true);
+      new Uint8Array(buf, 44).set(pcm);
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function ttsChunk(text, voice, signal) {
+      const key = voice + '|' + text;
+      if (audioState.cache.has(key)) return audioState.cache.get(key);
+      const apiKey = document.getElementById('apiKeyInput').value.trim() || localStorage.getItem('bfa_gemini_api_key');
+      if (!apiKey) throw new Error('Missing Gemini API Key. Please paste and save your API key at the top.');
+
+      const body = JSON.stringify({
+        contents: [{ parts: [{ text: 'Read the following study material clearly, at a calm teaching pace:\n\n' + text }] }],
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } }
+        }
+      });
+
+      let lastMsg = '';
+      for (const model of await getTtsModels(apiKey)) {
+        for (let attempt = 1; attempt <= 4; attempt++) {
+          let resp;
+          try {
+            resp = await fetchWithTimeout(`${GEMINI_BASE}${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+              { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, signal);
+          } catch (e) {
+            if (e.name === 'AbortError') throw e;
+            lastMsg = e.message; await sleep(1500 * attempt, signal); continue;
+          }
+          if (resp.ok) {
+            const data = await resp.json();
+            const part = (data?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data);
+            if (part) {
+              const rate = parseInt((part.inlineData.mimeType || '').match(/rate=(\d+)/)?.[1] || '24000', 10);
+              const result = { pcm: b64ToBytes(part.inlineData.data), rate };
+              audioState.cache.set(key, result);
+              return result;
+            }
+            lastMsg = 'The voice model returned no audio.'; await sleep(1000, signal); continue;
+          }
+          const err = await resp.json().catch(() => ({}));
+          const msg = err?.error?.message || `API Error (${resp.status})`;
+          lastMsg = msg;
+          if (resp.status === 401 || resp.status === 403 || (resp.status === 400 && /api key/i.test(msg))) {
+            throw new Error(`Invalid or unauthorized API Key: ${msg}`);
+          }
+          if (resp.status === 404 || resp.status === 400) break; // try next voice model
+          if (RETRYABLE_STATUS.has(resp.status)) {
+            const ra = parseFloat(resp.headers.get('retry-after')) * 1000;
+            const wait = Number.isFinite(ra) ? Math.min(ra, 30000) : Math.min(2500 * Math.pow(2, attempt - 1), 20000);
+            setAudioStatus(resp.status === 429
+              ? `Voice service is rate-limited – waiting ${Math.round(wait / 1000)}s then continuing...`
+              : `Voice service is busy – retrying (${attempt}/4)...`);
+            await sleep(wait, signal); continue;
+          }
+          throw new Error(msg);
+        }
+      }
+      throw new Error(`Could not create audio right now (${lastMsg || 'service busy'}). Already finished parts are kept, so press "Create audio file" again to continue.`);
+    }
+
+    function clearAudioResult() {
+      if (audioState.wavUrl) { URL.revokeObjectURL(audioState.wavUrl); audioState.wavUrl = null; }
+      const p = document.getElementById('audioPlayer'); if (p) { p.pause(); p.removeAttribute('src'); p.load(); }
+      document.getElementById('audioResult')?.classList.add('hidden');
+      document.getElementById('audioProgressWrap')?.classList.add('hidden');
+      setAudioStatus('');
+    }
+
+    function cancelAudioCreation() { if (audioState.ctrl) audioState.ctrl.abort(); }
+
+    async function createDownloadableAudio() {
+      if (audioState.busy) return;
+      stopSpeaking();
+      let text = getSpeakText();
+      if (!hasRealContent(text)) { setAudioStatus('Nothing to convert yet. Generate this tab first.', true); return; }
+      const MAX_CHARS = 24000; let note = '';
+      if (text.length > MAX_CHARS) { text = text.slice(0, MAX_CHARS); note = ' (long text: first part only)'; }
+
+      const chunks = splitChunks(text, 1400);
+      const voice = document.getElementById('ttsVoice').value;
+      const tab = appState.activeTab;
+      audioState.busy = true; audioState.ctrl = new AbortController();
+      document.getElementById('btnMakeAudio').disabled = true;
+      document.getElementById('btnCancelAudio').classList.remove('hidden');
+      document.getElementById('audioResult').classList.add('hidden');
+      const bar = document.getElementById('audioProgress');
+      document.getElementById('audioProgressWrap').classList.remove('hidden');
+      bar.style.width = '3%';
+
+      try {
+        const parts = []; let rate = 24000;
+        for (let i = 0; i < chunks.length; i++) {
+          setAudioStatus(`Creating audio: part ${i + 1} of ${chunks.length}${note}...`);
+          const r = await ttsChunk(chunks[i], voice, audioState.ctrl.signal);
+          parts.push(r.pcm); rate = r.rate;
+          bar.style.width = Math.round(((i + 1) / chunks.length) * 100) + '%';
+        }
+        const total = parts.reduce((n, a) => n + a.length, 0);
+        const pcm = new Uint8Array(total); let off = 0;
+        parts.forEach(a => { pcm.set(a, off); off += a.length; });
+
+        if (audioState.wavUrl) URL.revokeObjectURL(audioState.wavUrl);
+        audioState.wavUrl = URL.createObjectURL(pcmToWavBlob(pcm, rate));
+        const name = (document.getElementById('chapterNameInput').value.trim() || 'chapter').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_');
+        const dl = document.getElementById('audioDownload');
+        dl.href = audioState.wavUrl; dl.download = `${name}_${tab}.wav`;
+        const player = document.getElementById('audioPlayer'); player.src = audioState.wavUrl;
+        document.getElementById('audioResult').classList.remove('hidden');
+        const mins = Math.max(1, Math.round(total / (rate * 2) / 60));
+        setAudioStatus(`Audio ready for "${TAB_LABELS[tab]}" (about ${mins} min). Press play, or download it.`);
+        player.play().catch(() => {});
+      } catch (e) {
+        if (e.name === 'AbortError') setAudioStatus('Audio creation cancelled.');
+        else setAudioStatus(e.message, true);
+      } finally {
+        audioState.busy = false;
+        document.getElementById('btnMakeAudio').disabled = false;
+        document.getElementById('btnCancelAudio').classList.add('hidden');
+        setTimeout(() => document.getElementById('audioProgressWrap').classList.add('hidden'), 800);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initAudioBar);
+    window.addEventListener('beforeunload', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+  </script>
+
+  <!-- =====================================================================
+       ANDROID ADAPTER  (added for the Bright Future Android app)
+       Everything below is inert in a normal browser, except the three
+       items marked [all platforms]. Remove this block to get the original page.
+       ===================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+    var B = window.AndroidBridge || null;       // injected by the Android app only
+    var MAX_UPLOAD_MB = 25;                      // keep in sync with README
+
+    function warn(msg) {
+      if (typeof showError === 'function') showError(msg); else alert(msg);
+    }
+
+    // [all platforms] 1. Remember Light / Dark mode and tell the app so the
+    //    status bar can match it.
+    try {
+      if (localStorage.getItem('bfa_theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) { /* storage unavailable: ignore */ }
+    function onThemeChange() {
+      var dark = document.documentElement.classList.contains('dark');
+      try { localStorage.setItem('bfa_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      if (B) { try { B.setTheme(dark); } catch (e) {} }
+    }
+    new MutationObserver(onThemeChange).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    onThemeChange();
+
+    // [all platforms] 2. File size / empty-file validation (wraps the original handleFile)
+    if (typeof window.handleFile === 'function') {
+      var originalHandleFile = window.handleFile;
+      window.handleFile = function (file) {
+        if (file && file.size === 0) { warn('The selected file is empty.'); return; }
+        if (file && file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+          warn('This file is too large (' + (file.size / 1048576).toFixed(1) + ' MB). Maximum allowed is ' + MAX_UPLOAD_MB + ' MB.');
+          return;
+        }
+        return originalHandleFile.apply(this, arguments);
+      };
+    }
+
+    // [all platforms] 3. Allow picking the same file again after "Clear"
+    var fileInput = document.getElementById('fileInput');
+    if (fileInput) {
+      fileInput.addEventListener('change', function () {
+        setTimeout(function () { fileInput.value = ''; }, 1000);
+      });
+    }
+
+    if (!B) return;   // ---- everything below is Android-only ----
+
+    // 4. Downloads: WebView ignores <a download> with blob: URLs, so hand the file to the app.
+    function blobToBase64(blob) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () { var s = String(r.result); resolve(s.slice(s.indexOf(',') + 1)); };
+        r.onerror = function () { reject(r.error); };
+        r.readAsDataURL(blob);
+      });
+    }
+    function sendBlob(blob, name, mime) {
+      blobToBase64(blob)
+        .then(function (b64) { B.saveFile(name, mime || blob.type || 'application/octet-stream', b64); })
+        .catch(function () { warn('Could not prepare the file for download. Please try again.'); });
+    }
+    // TXT / DOC exports
+    window.triggerDownload = function (content, filename, mimeType) {
+      sendBlob(new Blob([content], { type: mimeType }), filename, mimeType);
+    };
+    // Audio (.wav) download link and any other <a download href="blob:...">
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+      if (!a || !a.href || a.href.indexOf('blob:') !== 0) return;
+      e.preventDefault();
+      var name = a.getAttribute('download') || 'download';
+      fetch(a.href).then(function (r) { return r.blob(); })
+        .then(function (b) { sendBlob(b, name, b.type); })
+        .catch(function () { warn('Could not read the file for download.'); });
+    }, true);
+
+    // 5. Print / Save as PDF -> Android print framework
+    window.print = function () { B.printPage(); };
+
+    // 6. Clipboard fallback (navigator.clipboard can be unavailable in WebView)
+    try {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: function (t) { B.copyText(String(t)); return Promise.resolve(); } }
+      });
+    } catch (e) {}
+  })();
+  </script>
+</body>
+
+</html>

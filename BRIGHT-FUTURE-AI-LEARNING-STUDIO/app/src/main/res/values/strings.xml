@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">BRIGHT FUTURE AI LEARNING STUDIO</string>
+    <string name="app_subtitle">Smart Chapter Engine</string>
+    <string name="loading">Loading your studio…</string>
+    <string name="error_title_offline">No internet connection</string>
+    <string name="error_msg_offline">This app needs the internet to load its libraries and talk to Google Gemini. Check your connection and try again.</string>
+    <string name="error_title_load">Could not load the page</string>
+    <string name="error_msg_load">Something went wrong while loading the app. Please try again.</string>
+    <string name="retry">Retry</string>
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="save_to_device">Save to device</string>
+    <string name="share">Share</string>
+    <string name="export_title">Export file</string>
+    <string name="file_saved">File saved</string>
+    <string name="file_save_failed">Could not save the file</string>
+    <string name="share_failed">Could not share the file</string>
+    <string name="share_chooser">Share via</string>
+    <string name="print_failed">Printing is not available</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_file_picker">No file picker found on this device</string>
+    <string name="no_app_for_link">No app found to open this link</string>
+    <string name="renderer_crashed">The page crashed and was restarted</string>
+    <string name="error_msg_ssl">The secure connection could not be verified, so the page was blocked for your safety.</string>
+</resources>

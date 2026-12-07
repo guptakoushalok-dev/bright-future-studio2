@@ -1,0 +1,12 @@
+<resources>
+    <color name="brand_indigo">#4F46E5</color>
+    <color name="brand_indigo_dark">#4338CA</color>
+    <color name="brand_violet">#7C3AED</color>
+    <color name="brand_navy">#0F172A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="page_light">#FFFFFF</color>
+    <color name="page_dark">#0F172A</color>
+    <color name="text_primary">#1E1B4B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="icon_background">#4F46E5</color>
+</resources>
