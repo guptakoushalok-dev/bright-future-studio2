@@ -1,12 +1,10 @@
 {
-  // IMPORTANT: "name" must be EXACTLY the same as your Worker name in the Cloudflare dashboard
   "name": "bright-future-studio2",
   "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
   "assets": {
-    "directory": "./public",
+    "directory": "./bright-future-cloudflare-pages",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   }
-  // NOTE: Do NOT put your Google API key here. Add it in Cloudflare as a Secret (see README).
 }
