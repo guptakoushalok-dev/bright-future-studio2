@@ -1,0 +1,10 @@
+{
+  "name": "bright-future-studio2",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./bright-future-cloudflare-pages",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
